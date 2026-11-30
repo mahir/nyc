@@ -1,0 +1,182 @@
+{
+  "no": "03",
+  "title": "NYC Parks Map",
+  "subtitle": "Where to touch grass, and who you'll be touching it with.",
+  "accent": "#4ADE80",
+  "tint": "#1F8A4C",
+  "highlight": "tl",
+  "axes": {
+    "left": "QUIET",
+    "right": "A SCENE",
+    "top": "LOCALS",
+    "bottom": "TOURISTS"
+  },
+  "corners": {
+    "tl": "ACTUAL PEACE",
+    "tr": "SEE AND BE SEEN",
+    "bl": "WORTH THE TRIP",
+    "br": "PHOTO OP"
+  },
+  "items": [
+    {
+      "label": "Inwood Hill\nPark",
+      "x": -84,
+      "y": 82
+    },
+    {
+      "label": "Marine Park",
+      "x": -52,
+      "y": 88
+    },
+    {
+      "label": "Van Cortlandt\nPark",
+      "x": -80,
+      "y": 56
+    },
+    {
+      "label": "Carl Schurz\nPark",
+      "x": -46,
+      "y": 64
+    },
+    {
+      "label": "Sunset Park",
+      "x": -18,
+      "y": 78
+    },
+    {
+      "label": "Fort Tryon\nPark",
+      "x": -66,
+      "y": 34
+    },
+    {
+      "label": "Riverside Park",
+      "x": -26,
+      "y": 46
+    },
+    {
+      "label": "Green-Wood\nCemetery",
+      "x": -84,
+      "y": 12
+    },
+    {
+      "label": "Socrates\nSculpture Park",
+      "x": -44,
+      "y": 16
+    },
+    {
+      "label": "Maria Hernandez\nPark",
+      "x": 46,
+      "y": 90
+    },
+    {
+      "label": "Fort Greene\nPark",
+      "x": 20,
+      "y": 74
+    },
+    {
+      "label": "Tompkins\nSquare Park",
+      "x": 72,
+      "y": 72
+    },
+    {
+      "label": "Prospect Park",
+      "x": 24,
+      "y": 50
+    },
+    {
+      "label": "McCarren Park",
+      "x": 76,
+      "y": 48
+    },
+    {
+      "label": "Astoria Park",
+      "x": 22,
+      "y": 28
+    },
+    {
+      "label": "Domino Park",
+      "x": 78,
+      "y": 22
+    },
+    {
+      "label": "Hudson\nRiver Park",
+      "x": 46,
+      "y": 10
+    },
+    {
+      "label": "Governors\nIsland",
+      "x": -34,
+      "y": -22
+    },
+    {
+      "label": "Wave Hill",
+      "x": -80,
+      "y": -16
+    },
+    {
+      "label": "Four Freedoms\nPark",
+      "x": -62,
+      "y": -40
+    },
+    {
+      "label": "Flushing Meadows\nCorona Park",
+      "x": -24,
+      "y": -50
+    },
+    {
+      "label": "Brooklyn\nBotanic Garden",
+      "x": -52,
+      "y": -66
+    },
+    {
+      "label": "New York\nBotanical Garden",
+      "x": -76,
+      "y": -84
+    },
+    {
+      "label": "The Battery",
+      "x": -16,
+      "y": -84
+    },
+    {
+      "label": "Washington\nSquare Park",
+      "x": 84,
+      "y": -16
+    },
+    {
+      "label": "Brooklyn\nBridge Park",
+      "x": 34,
+      "y": -24
+    },
+    {
+      "label": "Union Square",
+      "x": 62,
+      "y": -36
+    },
+    {
+      "label": "Madison\nSquare Park",
+      "x": 22,
+      "y": -50
+    },
+    {
+      "label": "Central Park's\nSheep Meadow",
+      "x": 80,
+      "y": -56
+    },
+    {
+      "label": "Bryant Park",
+      "x": 50,
+      "y": -68
+    },
+    {
+      "label": "Little Island",
+      "x": 22,
+      "y": -80
+    },
+    {
+      "label": "The High Line",
+      "x": 70,
+      "y": -86
+    }
+  ]
+}

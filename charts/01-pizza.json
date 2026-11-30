@@ -1,0 +1,47 @@
+{
+  "no": "01",
+  "title": "NYC Pizza Map",
+  "subtitle": "Every slice, exactly where it belongs.",
+  "accent": "#FF5A36",
+  "highlight": "tr",
+  "axes": { "left": "MID", "right": "ELITE", "top": "IF YOU KNOW, YOU KNOW", "bottom": "TOURIST" },
+  "corners": { "tl": "LOCAL HABIT", "tr": "THE REAL ONES", "bl": "TOURIST TRAP", "br": "WORTH THE LINE" },
+  "items": [
+    { "label": "Lucia Pizza\nof Avenue X", "x": 58, "y": 84 },
+    { "label": "Louie & Ernie's", "x": 80, "y": 68 },
+    { "label": "New Park Pizza", "x": 30, "y": 72 },
+    { "label": "Chrissy's Pizza", "x": 84, "y": 46 },
+    { "label": "NY Pizza\nSuprema", "x": 34, "y": 44 },
+    { "label": "Sal & Carmine", "x": 22, "y": 58 },
+    { "label": "Mama's Too", "x": 60, "y": 54 },
+    { "label": "Una Pizza\nNapoletana", "x": 86, "y": 22 },
+    { "label": "L&B Spumoni\nGardens", "x": 52, "y": 30 },
+    { "label": "Di Fara", "x": 16, "y": 26 },
+
+    { "label": "L'Industrie", "x": 80, "y": -14 },
+    { "label": "Lucali", "x": 90, "y": -36 },
+    { "label": "Scarr's", "x": 50, "y": -12 },
+    { "label": "Ceres", "x": 64, "y": -30 },
+    { "label": "John's of\nBleecker", "x": 38, "y": -40 },
+    { "label": "Rubirosa", "x": 66, "y": -54 },
+    { "label": "Joe's Pizza", "x": 36, "y": -66 },
+    { "label": "Roberta's", "x": 16, "y": -22 },
+    { "label": "Prince Street\nPizza", "x": 18, "y": -84 },
+
+    { "label": "Grimaldi's", "x": -42, "y": -72 },
+    { "label": "Lombardi's", "x": -62, "y": -54 },
+    { "label": "Artichoke\nBasille's", "x": -72, "y": -30 },
+    { "label": "Sbarro", "x": -86, "y": -84 },
+    { "label": "Any place\ncalled Ray's", "x": -78, "y": -68, "generic": true },
+    { "label": "Little Italy\nPizza", "x": -40, "y": -38 },
+    { "label": "Bleecker Street\nPizza", "x": -20, "y": -56 },
+    { "label": "Emmy Squared", "x": -24, "y": -16 },
+
+    { "label": "2 Bros", "x": -80, "y": 14 },
+    { "label": "Koronet", "x": -48, "y": 28 },
+    { "label": "Your corner\nslice shop", "x": -56, "y": 62, "generic": true },
+    { "label": "$1.50 slice\nat 2 a.m.", "x": -82, "y": 42, "generic": true },
+    { "label": "Williamsburg\nPizza", "x": -20, "y": 24 },
+    { "label": "Best Pizza", "x": -18, "y": 50 }
+  ]
+}

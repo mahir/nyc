@@ -1,0 +1,219 @@
+{
+  "no": "02",
+  "title": "NYC Subway Lines Map",
+  "titleSize": 70,
+  "subtitle": "Every letter and number. Your commute, judged.",
+  "accent": "#FCCC0A",
+  "axes": {
+    "left": "PRAY",
+    "right": "CLOCKWORK",
+    "top": "ICONIC",
+    "bottom": "CURSED"
+  },
+  "corners": {
+    "tl": "TOXIC, BUT WE LOVE THEM",
+    "tr": "CARRYING THE CITY",
+    "bl": "JUST WALK",
+    "br": "BORING, BUT ON TIME"
+  },
+  "items": [
+    {
+      "label": "L",
+      "x": 86,
+      "y": 34,
+      "note": "91.9% on time\nin 2025",
+      "bullet": {
+        "bg": "#A7A9AC"
+      }
+    },
+    {
+      "label": "7",
+      "x": 70,
+      "y": 76,
+      "note": "skyline views",
+      "bullet": {
+        "bg": "#B933AD"
+      }
+    },
+    {
+      "label": "1",
+      "x": 52,
+      "y": 46,
+      "bullet": {
+        "bg": "#EE352E"
+      }
+    },
+    {
+      "label": "6",
+      "x": 40,
+      "y": 16,
+      "bullet": {
+        "bg": "#00933C"
+      }
+    },
+    {
+      "label": "Q",
+      "x": 30,
+      "y": 84,
+      "note": "the bridge shot",
+      "bullet": {
+        "bg": "#FCCC0A",
+        "fg": "#141414"
+      }
+    },
+    {
+      "label": "J",
+      "x": 68,
+      "y": 14,
+      "bullet": {
+        "bg": "#996633"
+      }
+    },
+    {
+      "label": "4",
+      "x": 20,
+      "y": 44,
+      "bullet": {
+        "bg": "#00933C"
+      }
+    },
+    {
+      "label": "G",
+      "x": 12,
+      "y": 70,
+      "note": "never touches\nManhattan",
+      "bullet": {
+        "bg": "#6CBE45"
+      }
+    },
+    {
+      "label": "S",
+      "x": 80,
+      "y": -22,
+      "note": "42 St shuttle: two\nstations, zero drama",
+      "bullet": {
+        "bg": "#808183"
+      }
+    },
+    {
+      "label": "Z",
+      "x": 56,
+      "y": -62,
+      "note": "rush hour only",
+      "bullet": {
+        "bg": "#996633"
+      }
+    },
+    {
+      "label": "E",
+      "x": 34,
+      "y": -42,
+      "bullet": {
+        "bg": "#0039A6"
+      }
+    },
+    {
+      "label": "3",
+      "x": 14,
+      "y": -22,
+      "bullet": {
+        "bg": "#EE352E"
+      }
+    },
+    {
+      "label": "A",
+      "x": -50,
+      "y": 78,
+      "note": "longest ride\nin the system",
+      "bullet": {
+        "bg": "#0039A6"
+      }
+    },
+    {
+      "label": "D",
+      "x": -16,
+      "y": 54,
+      "bullet": {
+        "bg": "#FF6319"
+      }
+    },
+    {
+      "label": "N",
+      "x": -30,
+      "y": 28,
+      "bullet": {
+        "bg": "#FCCC0A",
+        "fg": "#141414"
+      }
+    },
+    {
+      "label": "2",
+      "x": -52,
+      "y": 14,
+      "bullet": {
+        "bg": "#EE352E"
+      }
+    },
+    {
+      "label": "F",
+      "x": -78,
+      "y": 36,
+      "bullet": {
+        "bg": "#FF6319"
+      }
+    },
+    {
+      "label": "5",
+      "x": -16,
+      "y": -16,
+      "bullet": {
+        "bg": "#00933C"
+      }
+    },
+    {
+      "label": "B",
+      "x": -86,
+      "y": -30,
+      "note": "most delayed\nof 2025",
+      "bullet": {
+        "bg": "#FF6319"
+      }
+    },
+    {
+      "label": "C",
+      "x": -56,
+      "y": -46,
+      "bullet": {
+        "bg": "#0039A6"
+      }
+    },
+    {
+      "label": "M",
+      "x": -28,
+      "y": -62,
+      "bullet": {
+        "bg": "#FF6319"
+      }
+    },
+    {
+      "label": "R",
+      "x": -80,
+      "y": -76,
+      "note": "R is for Rarely",
+      "bullet": {
+        "bg": "#FCCC0A",
+        "fg": "#141414"
+      }
+    },
+    {
+      "label": "W",
+      "x": -46,
+      "y": -86,
+      "note": "weekdays only",
+      "bullet": {
+        "bg": "#FCCC0A",
+        "fg": "#141414"
+      }
+    }
+  ]
+}
