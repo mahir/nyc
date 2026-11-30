@@ -6,46 +6,188 @@
   "accent": "#FF8FC7",
   "tint": "#D6336C",
   "highlight": "tr",
-  "axes": { "left": "OVERRATED", "right": "UNDERRATED", "top": "FREE", "bottom": "$$$" },
-  "corners": { "tl": "SEE IT ONCE", "tr": "DO THIS FIRST", "bl": "SKIP IT", "br": "WORTH EVERY DOLLAR" },
+  "axes": {
+    "left": "OVERRATED",
+    "right": "UNDERRATED",
+    "top": "FREE",
+    "bottom": "$$$"
+  },
+  "corners": {
+    "tl": "SEE IT ONCE",
+    "tr": "DO THIS FIRST",
+    "bl": "SKIP IT",
+    "br": "WORTH EVERY DOLLAR"
+  },
   "items": [
-    { "label": "Times Square", "x": -86, "y": 82 },
-    { "label": "The High Line", "x": -24, "y": 76 },
-    { "label": "Rockefeller\nCenter tree", "x": -60, "y": 64 },
-    { "label": "Charging Bull", "x": -84, "y": 46 },
-    { "label": "The Dumbo\nphoto spot", "x": -42, "y": 38 },
-    { "label": "SoHo shopping", "x": -74, "y": 16 },
-    { "label": "Brooklyn Bridge\nwalk", "x": -22, "y": 18 },
-
-    { "label": "Staten Island\nFerry", "x": 56, "y": 90 },
-    { "label": "Brooklyn Heights\nPromenade", "x": 22, "y": 74 },
-    { "label": "Green-Wood\nCemetery", "x": 84, "y": 72 },
-    { "label": "Roosevelt\nIsland Tram", "x": 54, "y": 58 },
-    { "label": "NYPL Rose\nReading Room", "x": 20, "y": 46 },
-    { "label": "Governors\nIsland", "x": 84, "y": 44 },
-    { "label": "NYC Ferry", "x": 52, "y": 32 },
-    { "label": "Arthur Avenue", "x": 82, "y": 20 },
-    { "label": "Coney Island\nboardwalk", "x": 24, "y": 16 },
-
-    { "label": "Vessel", "x": -84, "y": -14 },
-    { "label": "Serendipity 3", "x": -52, "y": -22 },
-    { "label": "Statue of Liberty\ncrown", "x": -24, "y": -34 },
-    { "label": "Museum of\nIce Cream", "x": -74, "y": -44 },
-    { "label": "SUMMIT One\nVanderbilt", "x": -30, "y": -58 },
-    { "label": "Edge", "x": -58, "y": -64 },
-    { "label": "Madame\nTussauds", "x": -84, "y": -70 },
-    { "label": "Empire State\nBuilding", "x": -30, "y": -82 },
-    { "label": "Central Park\ncarriage ride", "x": -70, "y": -90 },
-
-    { "label": "The Cyclone", "x": 20, "y": -14 },
-    { "label": "Transit\nMuseum", "x": 84, "y": -12 },
-    { "label": "The Cloisters", "x": 54, "y": -20 },
-    { "label": "The Met", "x": 26, "y": -36 },
-    { "label": "Tenement\nMuseum", "x": 78, "y": -36 },
-    { "label": "Comedy Cellar", "x": 52, "y": -48 },
-    { "label": "Top of\nthe Rock", "x": 18, "y": -62 },
-    { "label": "Village\nVanguard", "x": 82, "y": -60 },
-    { "label": "Russian &\nTurkish Baths", "x": 56, "y": -74 },
-    { "label": "A Broadway\nshow", "x": 26, "y": -88 }
+    {
+      "label": "Times Square",
+      "x": -86,
+      "y": 82
+    },
+    {
+      "label": "The High Line",
+      "x": -24,
+      "y": 76
+    },
+    {
+      "label": "Rockefeller\nCenter tree",
+      "x": -60,
+      "y": 64
+    },
+    {
+      "label": "Charging Bull",
+      "x": -84,
+      "y": 46
+    },
+    {
+      "label": "The Dumbo\nphoto spot",
+      "x": -42,
+      "y": 38
+    },
+    {
+      "label": "SoHo shopping",
+      "x": -74,
+      "y": 16
+    },
+    {
+      "label": "Brooklyn Bridge\nwalk",
+      "x": -22,
+      "y": 18
+    },
+    {
+      "label": "Staten Island\nFerry",
+      "x": 56,
+      "y": 90
+    },
+    {
+      "label": "Brooklyn Heights\nPromenade",
+      "x": 22,
+      "y": 78
+    },
+    {
+      "label": "Green-Wood\nCemetery",
+      "x": 84,
+      "y": 76
+    },
+    {
+      "label": "Roosevelt\nIsland Tram",
+      "x": 84,
+      "y": 48
+    },
+    {
+      "label": "NYPL's 42nd St\nmain branch",
+      "x": 22,
+      "y": 54
+    },
+    {
+      "label": "Governors\nIsland",
+      "x": 52,
+      "y": 38
+    },
+    {
+      "label": "NYC Ferry",
+      "x": 22,
+      "y": 26
+    },
+    {
+      "label": "Arthur Avenue",
+      "x": 80,
+      "y": 20
+    },
+    {
+      "label": "Coney Island\nboardwalk",
+      "x": 56,
+      "y": 64
+    },
+    {
+      "label": "Vessel",
+      "x": -84,
+      "y": -14
+    },
+    {
+      "label": "Serendipity 3",
+      "x": -50,
+      "y": -18
+    },
+    {
+      "label": "Statue of Liberty\ncrown",
+      "x": -24,
+      "y": -30
+    },
+    {
+      "label": "Museum of\nIce Cream",
+      "x": -58,
+      "y": -48
+    },
+    {
+      "label": "SUMMIT One\nVanderbilt",
+      "x": -28,
+      "y": -58
+    },
+    {
+      "label": "Edge",
+      "x": -82,
+      "y": -66
+    },
+    {
+      "label": "Madame\nTussauds",
+      "x": -86,
+      "y": -42
+    },
+    {
+      "label": "Empire State\nBuilding",
+      "x": -36,
+      "y": -78
+    },
+    {
+      "label": "Central Park\ncarriage ride",
+      "x": -72,
+      "y": -90
+    },
+    {
+      "label": "Transit\nMuseum",
+      "x": 80,
+      "y": -12
+    },
+    {
+      "label": "The Cloisters",
+      "x": 46,
+      "y": -26
+    },
+    {
+      "label": "The Met",
+      "x": 20,
+      "y": -38
+    },
+    {
+      "label": "Tenement\nMuseum",
+      "x": 80,
+      "y": -36
+    },
+    {
+      "label": "Comedy Cellar",
+      "x": 50,
+      "y": -50
+    },
+    {
+      "label": "Top of\nthe Rock",
+      "x": 18,
+      "y": -62
+    },
+    {
+      "label": "Village\nVanguard",
+      "x": 82,
+      "y": -60
+    },
+    {
+      "label": "Russian &\nTurkish Baths",
+      "x": 56,
+      "y": -74
+    },
+    {
+      "label": "A Broadway\nshow",
+      "x": 26,
+      "y": -88
+    }
   ]
 }
