@@ -8,9 +8,13 @@ Instagram-sized (1080×1350) 2×2 maps about New York City.
 node render.js              # every chart in charts/ → out/*.png
 node render.js 01-pizza     # one chart
 HANDLE=@myaccount node render.js
+node render.js --theme=editorial --out=out/typefaces --suffix=editorial
 ```
 
-Needs Node and Playwright with Chromium, plus the Inter font.
+Themes set the typefaces: `poster` (default), `editorial`, `quirky`, `inter`. The fonts in
+`fonts/` are under the SIL Open Font License; their license files sit next to them.
+
+Needs Node and Playwright with Chromium, plus the Inter font installed.
 
 ## Add a chart
 

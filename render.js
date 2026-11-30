@@ -1,17 +1,53 @@
 #!/usr/bin/env node
 // Renders every charts/*.json 2x2 into a 1080x1350 PNG in out/.
-// Usage: node render.js [chart-id ...]
+// Usage: node render.js [chart-id ...] [--theme=inter|poster|editorial|quirky] [--out=dir] [--suffix=name]
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
 const HANDLE = process.env.HANDLE || '@yourhandle';
+const DEFAULT_THEME = 'poster';
 const W = 1080, H = 1350;
 const PLOT = { left: 50, top: 236, size: 980 };
 
+const face = (family, file, extra = '') => {
+  const b64 = fs.readFileSync(path.join(__dirname, 'fonts', file)).toString('base64');
+  return `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${b64}) format('woff2');font-weight:100 900;${extra}}`;
+};
+// A theme sets the typefaces. --display is used for the title and axis labels, --text for everything else.
+const THEMES = {
+  inter: { faces: () => '', css: `:root{--display:'Inter Display','Inter',sans-serif;--text:'Inter',sans-serif;}` },
+  poster: {
+    titleMax: 106,
+    faces: () => face('Archivo', 'archivo-latin-standard-normal.woff2', 'font-stretch:62% 125%;') + face('Archivo', 'archivo-latin-ext-standard-normal.woff2', 'font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1EFF;'),
+    css: `:root{--display:'Archivo',sans-serif;--text:'Inter',sans-serif;}
+      h1{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;}
+      .pill,.handle{font-stretch:75%;font-weight:800;font-size:29px;letter-spacing:.05em;}
+      .bullet{font-family:'Inter Display','Inter',sans-serif;}`,
+  },
+  editorial: {
+    titleMax: 88,
+    faces: () => face('Fraunces', 'fraunces-latin-full-normal.woff2') + face('Fraunces', 'fraunces-latin-full-italic.woff2', 'font-style:italic;'),
+    css: `:root{--display:'Fraunces',serif;--text:'Inter',sans-serif;}
+      h1{font-weight:800;font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 1;letter-spacing:-.03em;}
+      .sub{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:26px;font-variation-settings:'opsz' 30;}
+      .bullet{font-family:'Inter Display','Inter',sans-serif;}
+      .generic .name{font-family:'Fraunces',serif;font-weight:500;font-size:27px;font-variation-settings:'opsz' 30;}`,
+  },
+  quirky: {
+    titleMax: 88,
+    faces: () => face('Bricolage Grotesque', 'bricolage-grotesque-latin-standard-normal.woff2', 'font-stretch:75% 100%;'),
+    css: `:root{--display:'Bricolage Grotesque',sans-serif;--text:'Bricolage Grotesque',sans-serif;}
+      h1{font-weight:800;letter-spacing:-.03em;font-variation-settings:'opsz' 96;}
+      .pill,.handle{font-weight:800;letter-spacing:.05em;font-variation-settings:'opsz' 24;}
+      .name{font-weight:700;font-size:26px;font-variation-settings:'opsz' 24;}
+      .bullet{font-weight:800;}`,
+  },
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function html(chart) {
+function html(chart, theme) {
   const items = chart.items.map((it, i) => {
     const inner = it.bullet
       ? `<span class="bullet" style="background:${it.bullet.bg};color:${it.bullet.fg || '#fff'}">${esc(it.label)}</span>` +
@@ -25,12 +61,12 @@ function html(chart) {
   :root { --paper:#F3EFE4; --ink:#141414; --accent:${chart.accent}; --tint:${chart.tint || chart.accent}; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { width:${W}px; height:${H}px; background:var(--paper); color:var(--ink);
-         font-family:'Inter',sans-serif; position:relative; overflow:hidden; -webkit-font-smoothing:antialiased; }
-  header { position:absolute; inset:0 0 auto 0; height:196px; background:var(--ink); color:#fff; padding:0 50px; }
+         font-family:var(--text); position:relative; overflow:hidden; -webkit-font-smoothing:antialiased; }
+  header { position:absolute; inset:0 0 auto 0; height:196px; background:var(--ink); color:#fff; padding:38px 50px 0; display:flex; flex-direction:column; }
   header::before { content:''; position:absolute; left:0; right:0; top:16px; height:3px; background:#fff; }
-  .kicker { position:absolute; top:42px; left:50px; font-size:21px; font-weight:700; letter-spacing:.16em; color:var(--accent); }
-  h1 { position:absolute; top:70px; left:47px; font-family:'Inter Display','Inter',sans-serif; font-weight:800; font-size:${chart.titleSize || 78}px; letter-spacing:-.025em; line-height:1; white-space:nowrap; }
-  .sub { position:absolute; top:156px; left:50px; font-size:23px; font-weight:500; color:#B9B6AE; white-space:nowrap; }
+  .kicker { font-size:21px; line-height:1; font-weight:700; letter-spacing:.16em; color:var(--accent); }
+  h1 { align-self:flex-start; margin:auto 0 auto -3px; font-family:var(--display); font-weight:800; font-size:${theme.titleMax || 80}px; letter-spacing:-.025em; line-height:.95; white-space:nowrap; }
+  .sub { font-size:23px; line-height:1; font-weight:500; color:#B9B6AE; white-space:nowrap; margin-bottom:19px; }
   .no { position:absolute; top:40px; right:50px; font-size:21px; font-weight:700; letter-spacing:.16em; color:#8A877F; }
   #plot { position:absolute; left:${PLOT.left}px; top:${PLOT.top}px; width:${PLOT.size}px; height:${PLOT.size}px; }
   .hl { position:absolute; width:50%; height:50%; background:var(--tint); opacity:.13; }
@@ -38,7 +74,7 @@ function html(chart) {
   .ax { position:absolute; background:var(--ink); }
   .ax.h { left:0; right:0; top:50%; height:3px; margin-top:-1.5px; }
   .ax.v { top:0; bottom:0; left:50%; width:3px; margin-left:-1.5px; }
-  .pill { position:absolute; background:var(--ink); color:#fff; font-family:'Inter Display','Inter',sans-serif; font-weight:800;
+  .pill { position:absolute; background:var(--ink); color:#fff; font-family:var(--display); font-weight:800;
           font-size:25px; letter-spacing:.07em; padding:9px 16px 8px; white-space:nowrap; line-height:1; border-radius:4px; }
   .pill.t { left:50%; top:0; transform:translateX(-50%); }
   .pill.b { left:50%; bottom:0; transform:translateX(-50%); }
@@ -51,12 +87,14 @@ function html(chart) {
   .name { font-size:${chart.itemSize || 25}px; font-weight:700; line-height:1.08; letter-spacing:-.012em; }
   .generic .name { font-style:italic; font-weight:600; }
   .bullet { width:74px; height:74px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-            font-family:'Inter Display','Inter',sans-serif; font-weight:800; font-size:44px; line-height:1; }
+            font-family:var(--display); font-weight:800; font-size:44px; line-height:1; }
   .note { font-size:19px; font-weight:600; line-height:1.1; color:#4A4842; white-space:pre; }
   footer { position:absolute; left:50px; right:50px; bottom:0; height:${H - PLOT.top - PLOT.size}px; display:flex; align-items:center; justify-content:space-between; }
   .cta { font-size:25px; font-weight:600; }
   .cta b { font-weight:800; }
-  .handle { font-family:'Inter Display','Inter',sans-serif; font-size:25px; font-weight:800; background:var(--ink); color:#fff; padding:9px 16px; border-radius:4px; }
+  .handle { font-family:var(--display); font-size:25px; font-weight:800; background:var(--ink); color:#fff; padding:9px 16px; border-radius:4px; }
+  ${theme.faces()}
+  ${theme.css}
   </style></head><body>
   <header>
     <div class="kicker">THE NYC 2×2</div>
@@ -80,6 +118,8 @@ function html(chart) {
 // Runs in the page: place items from data coords, then nudge apart until nothing overlaps.
 function layout(size) {
   const GAP = 9, AXIS = 12, EDGE = 8, half = size / 2;
+  const h1 = document.querySelector('h1');
+  for (let fs = parseFloat(getComputedStyle(h1).fontSize); h1.offsetWidth > size && fs > 40; fs -= 1) h1.style.fontSize = fs + 'px';
   const plot = document.getElementById('plot').getBoundingClientRect();
   const fixed = [...document.querySelectorAll('.pill, .corner')].filter((e) => e.textContent).map((e) => {
     const r = e.getBoundingClientRect();
@@ -132,7 +172,13 @@ function layout(size) {
 
 (async () => {
   const dir = path.join(__dirname, 'charts');
-  const want = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const opt = (k, d) => (args.find((a) => a.startsWith(`--${k}=`)) || `--${k}=${d}`).split('=')[1];
+  const themeName = opt('theme', DEFAULT_THEME), outDir = path.resolve(__dirname, opt('out', 'out'));
+  const theme = THEMES[themeName];
+  if (!theme) throw new Error(`Unknown theme "${themeName}". Options: ${Object.keys(THEMES).join(', ')}`);
+  fs.mkdirSync(outDir, { recursive: true });
+  const want = args.filter((a) => !a.startsWith('--'));
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
     .filter((f) => !want.length || want.includes(path.basename(f, '.json')));
   const browser = await chromium.launch();
@@ -140,10 +186,10 @@ function layout(size) {
   let bad = 0;
   for (const f of files) {
     const chart = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-    await page.setContent(html(chart));
+    await page.setContent(html(chart, theme));
     await page.evaluate(() => document.fonts.ready);
     const report = await page.evaluate(layout, PLOT.size);
-    const out = path.join(__dirname, 'out', path.basename(f, '.json') + '.png');
+    const out = path.join(outDir, path.basename(f, '.json') + (opt('suffix', '') ? '-' + opt('suffix', '') : '') + '.png');
     await page.screenshot({ path: out });
     console.log(`${out}  (${chart.items.length} items)`);
     if (report.overlaps.length) { bad++; console.log('  OVERLAPS:\n   ' + report.overlaps.join('\n   ')); }
