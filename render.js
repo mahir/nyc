@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders every charts/*.json 2x2 into a 1080x1350 PNG in out/.
-// Usage: node render.js [chart-id ...] [--theme=inter|poster|editorial|quirky] [--out=dir] [--suffix=name]
+// Usage: node render.js [chart-id ...] [--theme=name] [--out=dir] [--suffix=name]
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -14,17 +14,24 @@ const face = (family, file, extra = '') => {
   const b64 = fs.readFileSync(path.join(__dirname, 'fonts', file)).toString('base64');
   return `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${b64}) format('woff2');font-weight:100 900;${extra}}`;
 };
+// Condensed all-caps display face for the title and axis labels; place names stay in Inter.
+const condensed = (family, files, o) => ({
+  titleMax: o.max,
+  faces: () => files.map((f) => face(family, f, o.stretch ? `font-stretch:${o.stretch};` : '')).join(''),
+  css: `:root{--display:'${family}',sans-serif;--text:'Inter',sans-serif;}
+    h1{text-transform:uppercase;letter-spacing:-.005em;line-height:.9;${o.h1 || ''}}
+    .pill,.handle{font-size:29px;letter-spacing:.05em;${o.pill || ''}}
+    .bullet{font-family:'Inter Display','Inter',sans-serif;}`,
+});
 // A theme sets the typefaces. --display is used for the title and axis labels, --text for everything else.
 const THEMES = {
   inter: { faces: () => '', css: `:root{--display:'Inter Display','Inter',sans-serif;--text:'Inter',sans-serif;}` },
-  poster: {
-    titleMax: 106,
-    faces: () => face('Archivo', 'archivo-latin-standard-normal.woff2', 'font-stretch:62% 125%;') + face('Archivo', 'archivo-latin-ext-standard-normal.woff2', 'font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1EFF;'),
-    css: `:root{--display:'Archivo',sans-serif;--text:'Inter',sans-serif;}
-      h1{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;}
-      .pill,.handle{font-stretch:75%;font-weight:800;font-size:29px;letter-spacing:.05em;}
-      .bullet{font-family:'Inter Display','Inter',sans-serif;}`,
-  },
+  poster: condensed('Archivo', ['archivo-latin-standard-normal.woff2'], { stretch: '62% 125%', h1: 'font-stretch:62%;font-weight:900;', pill: 'font-stretch:75%;font-weight:800;', max: 118 }),
+  'league-gothic': condensed('League Gothic', ['league-gothic-latin-400-normal.woff2'], { h1: 'letter-spacing:.005em;', pill: 'font-size:34px;letter-spacing:.06em;padding:6px 15px 7px;', max: 140 }),
+  anybody: condensed('Anybody', ['anybody-latin-standard-normal.woff2'], { stretch: '50% 150%', h1: 'font-stretch:62%;font-weight:900;', pill: 'font-stretch:75%;font-weight:800;font-size:27px;', max: 118 }),
+  barlow: condensed('Barlow Condensed', ['barlow-condensed-latin-900-normal.woff2'], { h1: 'letter-spacing:0;', pill: 'font-size:31px;padding:7px 15px 8px;', max: 122 }),
+  protest: condensed('Protest Strike', ['protest-strike-latin-400-normal.woff2'], { h1: 'letter-spacing:.005em;', pill: 'font-size:28px;', max: 112 }),
+  anton: condensed('Anton', ['anton-latin-400-normal.woff2'], { h1: 'letter-spacing:.005em;', pill: 'font-size:27px;letter-spacing:.06em;', max: 112 }),
   editorial: {
     titleMax: 88,
     faces: () => face('Fraunces', 'fraunces-latin-full-normal.woff2') + face('Fraunces', 'fraunces-latin-full-italic.woff2', 'font-style:italic;'),
@@ -34,18 +41,15 @@ const THEMES = {
       .bullet{font-family:'Inter Display','Inter',sans-serif;}
       .generic .name{font-family:'Fraunces',serif;font-weight:500;font-size:27px;font-variation-settings:'opsz' 30;}`,
   },
-  quirky: {
-    titleMax: 88,
-    faces: () => face('Bricolage Grotesque', 'bricolage-grotesque-latin-standard-normal.woff2', 'font-stretch:75% 100%;'),
-    css: `:root{--display:'Bricolage Grotesque',sans-serif;--text:'Bricolage Grotesque',sans-serif;}
-      h1{font-weight:800;letter-spacing:-.03em;font-variation-settings:'opsz' 96;}
-      .pill,.handle{font-weight:800;letter-spacing:.05em;font-variation-settings:'opsz' 24;}
-      .name{font-weight:700;font-size:26px;font-variation-settings:'opsz' 24;}
-      .bullet{font-weight:800;}`,
-  },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// "NYC Pizza Map" -> the subject ("Pizza") takes the chart's accent colour.
+const title = (t) => {
+  const m = /^(NYC )(.+)( Map)$/.exec(t);
+  return m ? `${esc(m[1])}<em>${esc(m[2])}</em>${esc(m[3])}` : esc(t);
+};
 
 function html(chart, theme) {
   const items = chart.items.map((it, i) => {
@@ -62,12 +66,11 @@ function html(chart, theme) {
   * { box-sizing:border-box; margin:0; padding:0; }
   body { width:${W}px; height:${H}px; background:var(--paper); color:var(--ink);
          font-family:var(--text); position:relative; overflow:hidden; -webkit-font-smoothing:antialiased; }
-  header { position:absolute; inset:0 0 auto 0; height:196px; background:var(--ink); color:#fff; padding:38px 50px 0; display:flex; flex-direction:column; }
+  header { position:absolute; inset:0 0 auto 0; height:196px; background:var(--ink); color:#fff; padding:19px 50px 0; display:flex; flex-direction:column; justify-content:center; gap:8px; }
   header::before { content:''; position:absolute; left:0; right:0; top:16px; height:3px; background:#fff; }
-  .kicker { font-size:21px; line-height:1; font-weight:700; letter-spacing:.16em; color:var(--accent); }
-  h1 { align-self:flex-start; margin:auto 0 auto -3px; font-family:var(--display); font-weight:800; font-size:${theme.titleMax || 80}px; letter-spacing:-.025em; line-height:.95; white-space:nowrap; }
-  .sub { font-size:23px; line-height:1; font-weight:500; color:#B9B6AE; white-space:nowrap; margin-bottom:19px; }
-  .no { position:absolute; top:40px; right:50px; font-size:21px; font-weight:700; letter-spacing:.16em; color:#8A877F; }
+  h1 { align-self:flex-start; margin:0 0 0 -3px; font-family:var(--display); font-weight:800; font-size:${theme.titleMax || 80}px; letter-spacing:-.025em; line-height:.95; white-space:nowrap; }
+  .sub { font-size:23px; line-height:1; font-weight:500; color:#B9B6AE; white-space:nowrap; }
+  h1 em { font-style:normal; color:var(--accent); }
   #plot { position:absolute; left:${PLOT.left}px; top:${PLOT.top}px; width:${PLOT.size}px; height:${PLOT.size}px; }
   .hl { position:absolute; width:50%; height:50%; background:var(--tint); opacity:.13; }
   .hl-tl { left:0; top:0; } .hl-tr { right:0; top:0; } .hl-bl { left:0; bottom:0; } .hl-br { right:0; bottom:0; }
@@ -97,9 +100,7 @@ function html(chart, theme) {
   ${theme.css}
   </style></head><body>
   <header>
-    <div class="kicker">THE NYC 2×2</div>
-    <div class="no">NO. ${esc(chart.no || '00')}</div>
-    <h1>${esc(chart.title)}</h1>
+    <h1>${title(chart.title)}</h1>
     <div class="sub">${esc(chart.subtitle || '')}</div>
   </header>
   <div id="plot">

@@ -1,7 +1,5 @@
 {
-  "no": "02",
   "title": "NYC Subway Lines Map",
-  "titleSize": 70,
   "subtitle": "Every letter and number. Your commute, judged.",
   "accent": "#FCCC0A",
   "axes": {

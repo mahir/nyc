@@ -11,7 +11,8 @@ HANDLE=@myaccount node render.js
 node render.js --theme=editorial --out=out/typefaces --suffix=editorial
 ```
 
-Themes set the typefaces: `poster` (default), `editorial`, `quirky`, `inter`. The fonts in
+Themes set the typefaces: `poster` (default), `league-gothic`, `anybody`, `barlow`, `protest`,
+`anton`, `editorial`, `inter`. The fonts in
 `fonts/` are under the SIL Open Font License; their license files sit next to them.
 
 Needs Node and Playwright with Chromium, plus the Inter font installed.
